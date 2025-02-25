@@ -111,12 +111,12 @@ export function FeaturedTournaments() {
         maskImage: "linear-gradient(to top, transparent, black 20%, black 80%, transparent)",
         WebkitMaskImage: "linear-gradient(to top, transparent, black 20%, black 80%, transparent)",
       }}>
-        {[...Array(300)].map((_, index) => (
+        {[...Array(200)].map((_, index) => (
           <div key={index} className="flex justify-center items-center">
-            {index % 4 === 0 && <Spade size={48} className="text-gray-500 opacity-30" />}
-            {index % 4 === 1 && <Heart size={48} className="text-gray-500 opacity-30" />}
-            {index % 4 === 2 && <Club size={48} className="text-gray-500 opacity-30" />}
-            {index % 4 === 3 && <Diamond size={48} className="text-gray-500 opacity-30" />}
+            {index % 4 === 0 && <Spade size={64} className="text-gray-500 opacity-30" />}
+            {index % 4 === 1 && <Heart size={64} className="text-gray-500 opacity-30" />}
+            {index % 4 === 2 && <Club size={64} className="text-gray-500 opacity-30" />}
+            {index % 4 === 3 && <Diamond size={64} className="text-gray-500 opacity-30" />}
           </div>
         ))}
       </div>

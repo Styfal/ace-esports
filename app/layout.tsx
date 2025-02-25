@@ -28,7 +28,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${myCustomFont.className}`} style={{ letterSpacing: "1.5px" }}>
         <Navbar />
-        <div className="pt-5 bg-black">
+        <div className="pt-15 bg-black">
           {children}
         </div>
         <div className={orbitron.className}>

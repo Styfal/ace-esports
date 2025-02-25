@@ -34,7 +34,7 @@ export default function Page() {
              <span className=" text-blue-400">ACE</span> <span className="text-red-500">E</span>SPORTS
             </h1>
             <p className="text-gray-300 text-lg md:text-xl uppercase text-center max-w-2xl">
-              Your ultimate Rivals Platform
+              Your ultimate gaming team 
             </p>
           </div>
         </div>
