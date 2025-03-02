@@ -1,19 +1,29 @@
+"use client"
+
 import { Card, CardContent } from "@/components/ui/card"
 import { CalendarIcon, ChevronLeft, ChevronRight } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useEffect, useState } from "react"
-import { Heart, Spade, Diamond, Club } from "lucide-react"
+import { Newspaper } from "lucide-react"
+
+// Define types for our articles
+type Article = {
+  title: string
+  date: string
+  image: string
+  category?: string
+}
 
 export default function FeaturedNews() {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
-  const [category, setCategory] = useState("all")  // New state to track the selected category
+  const [category, setCategory] = useState("all")
 
-  const featuredArticles = [
+  const featuredArticles: Article[] = [
     {
       title: "ACE ANNOUNCES ENTRY INTO MARVEL RIVALS",
       date: "FEB 20, 2025",
-      image: "/Photos/marvelrivals.jpeg"
+      image: "/Photos/marvelrivals.jpeg",
     },
     {
       title: "HERE'S HOW TO ENTER THE ACE ESPORTS CLASSIC COMPETITION",
@@ -32,11 +42,11 @@ export default function FeaturedNews() {
     },
   ]
 
-  const allNews = [
+  const allNews: Article[] = [
     {
       title: "ACE ANNOUNCES ENTRY INTO MARVEL RIVALS",
       date: "FEB 20, 2025",
-      category: "all", // Add category field to each article
+      category: "all",
       image: "/Photos/marvelrivals.jpeg",
     },
     {
@@ -54,7 +64,7 @@ export default function FeaturedNews() {
     {
       title: "ACE ANNOUNCES NEW SPONSOR WITH GATORADE",
       date: "JAN 30, 2025",
-      category: "partnerships", // Assign categories
+      category: "partnerships",
       image: "/Photos/gatorade1.jpg",
     },
     {
@@ -75,7 +85,6 @@ export default function FeaturedNews() {
       category: "valorant",
       image: "/Photos/valorantlogo.png",
     },
-    // Add more articles as needed with proper categories
   ]
 
   useEffect(() => {
@@ -83,7 +92,7 @@ export default function FeaturedNews() {
     if (!isPaused) {
       interval = setInterval(() => {
         setCurrentIndex((prev) => (prev + 1) % featuredArticles.length)
-      }, 5000) // Change slide every 5 seconds
+      }, 5000)
     }
     return () => clearInterval(interval)
   }, [isPaused, featuredArticles.length])
@@ -96,50 +105,34 @@ export default function FeaturedNews() {
     setCurrentIndex((prev) => (prev - 1 + featuredArticles.length) % featuredArticles.length)
   }
 
-  // Filter news based on the selected category
-  const filteredNews = category === "all" 
-    ? allNews 
-    : allNews.filter((article) => article.category === category)
+  const filteredNews = category === "all" ? allNews : allNews.filter((article) => article.category === category)
 
   return (
-    <div className="w-full min-h-screen bg-black pt-20 relative">
-      {/* Card suits background */}
-      <div
-        className="absolute inset-0 bg-blue-900 bg-opacity-80 grid grid-cols-10 gap-3 p-10 opacity-50"
-        style={{
-          maskImage: "linear-gradient(to top, transparent, black 20%, black 80%, transparent)",
-          WebkitMaskImage:
-            "linear-gradient(to top, transparent, black 20%, black 80%, transparent)",
-        }}
-      >
-        {[...Array(200)].map((_, index) => (
-          <div key={index} className="flex justify-center items-center">
-            {index % 4 === 0 && (
-              <Spade size={64} className="text-gray-500 opacity-30" />
-            )}
-            {index % 4 === 1 && (
-              <Heart size={64} className="text-gray-500 opacity-30" />
-            )}
-            {index % 4 === 2 && (
-              <Club size={64} className="text-gray-500 opacity-30" />
-            )}
-            {index % 4 === 3 && (
-              <Diamond size={64} className="text-gray-500 opacity-30" />
-            )}
-          </div>
-        ))}
-      </div>
-
+    <motion.div
+      initial={{ opacity: 0, y: 50 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      className="w-full min-h-screen bg-black pt-20 relative"
+    >
       {/* Featured News Section */}
       <section
-        className="p-6 pb-16 relative"
+        className="p-6 pb-10 relative"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
-        <h1 className="text-center text-[50px] font-bold text-white mb-8 relative">
-          <span className="relative z-10">FEATURED NEWS</span>
-          <div className="h-px bg-gradient-to-r from-transparent via-[#0460E0] to-transparent flex-grow" />
-        </h1>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.5 }}
+          className="flex items-center justify-center mb-12 pt-10"
+        >
+          <div className="h-px bg-gradient-to-r from-transparent via-white to-transparent flex-grow" />
+          <h2 className="text-3xl font-bold text-white mx-6 flex items-center">
+            <Newspaper className="w-8 h-8 mr-3 text-WHITE" />
+            FEATURED NEWS
+          </h2>
+          <div className="h-px bg-gradient-to-r from-white via-white to-transparent flex-grow" />
+        </motion.div>
 
         <div className="relative h-[600px] overflow-hidden">
           <AnimatePresence initial={false}>
@@ -157,6 +150,7 @@ export default function FeaturedNews() {
                     opacity: isActive ? 1 : 0.3,
                     scale: isActive ? 1 : 0.9,
                   }}
+                  exit={{ x: "-100%" }}
                   transition={{
                     x: { type: "spring", stiffness: 300, damping: 30 },
                     opacity: { duration: 0.3 },
@@ -222,46 +216,29 @@ export default function FeaturedNews() {
       {/* All News Section */}
       <section className="p-6 border-t border-blue-900/30">
         <div className="max-w-7xl mx-auto">
-          <nav className="mb-8 flex gap-6 text-sm">
-            <button
-              onClick={() => setCategory("all")}
-              className="relative text-gray-300 hover:text-blue-400 transition-colors duration-300 group uppercase"
-            >
-              ALL NEWS
-              <span className="absolute left-0 bottom-0 w-full h-0.5 bg-blue-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
-            </button>
-            <button
-              onClick={() => setCategory("partnerships")}
-              className="relative text-gray-300 hover:text-blue-400 transition-colors duration-300 group uppercase"
-            >
-              PARTNERSHIPS
-              <span className="absolute left-0 bottom-0 w-full h-0.5 bg-blue-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
-            </button>
-            <button
-              onClick={() => setCategory("press-release")}
-              className="relative text-gray-300 hover:text-blue-400 transition-colors duration-300 group uppercase"
-            >
-              PRESS RELEASE
-              <span className="absolute left-0 bottom-0 w-full h-0.5 bg-blue-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
-            </button>
-            <button
-              onClick={() => setCategory("valorant")}
-              className="relative text-gray-300 hover:text-blue-400 transition-colors duration-300 group uppercase"
-            >
-              VALORANT
-              <span className="absolute left-0 bottom-0 w-full h-0.5 bg-blue-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
-            </button>
+          <nav className="mb-8 flex gap-6 text-[20px] text-center justify-center">
+            {["all", "partnerships", "press-release", "valorant"].map((cat) => (
+              <motion.button
+                key={cat}
+                onClick={() => setCategory(cat)}
+                className="relative text-gray-300 hover:text-blue-400 transition-colors duration-300 group uppercase"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                {cat === "all" ? "ALL NEWS" : cat.replace("-", " ").toUpperCase()}
+                <motion.span
+                  className="absolute left-0 bottom-0 w-full h-0.5 bg-blue-500"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: category === cat ? 1 : 0 }}
+                  transition={{ duration: 0.3 }}
+                />
+              </motion.button>
+            ))}
           </nav>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {filteredNews.map((article, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 * index }}
-                className="group cursor-pointer"
-              >
+              <div key={article.title} className="group cursor-pointer">
                 <div className="flex gap-4 items-start transform-gpu transition-all duration-500 hover:scale-[1.02]">
                   <div className="w-48 h-32 overflow-hidden rounded relative flex-shrink-0">
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent z-10 transition-colors duration-500 group-hover:from-blue-900/80 group-hover:via-blue-800/50" />
@@ -281,11 +258,12 @@ export default function FeaturedNews() {
                     </h3>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
-    </div>
+    </motion.div>
   )
 }
+

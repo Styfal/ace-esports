@@ -97,7 +97,7 @@ export function Footer() {
             <ul className="space-y-2">
               <li>
                 <a href="mailto:support@gametourney.com" className="hover:text-blue-400 transition-colors">
-                  support@gametourney.com
+                  support@acesports.com
                 </a>
               </li>
               <li>
@@ -115,7 +115,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 pt-8 border-t border-gray-800 text-center">
-          <p>&copy; {new Date().getFullYear()} GameTourney. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} AceSports. All rights reserved.</p>
         </div>
       </div>
     </footer>

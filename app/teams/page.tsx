@@ -1,21 +1,5 @@
-"use client"
+import { SquadsGrid } from "@/components/teams"
 
-import { Teams } from "@/components/teams"
-
-
-
-const Page= () => {
-
-   return( 
-    
-         
-      <Teams/>
-   
-  
-   )
-    
-
- 
+export default function SquadsPage() {
+  return <SquadsGrid />
 }
-
-export default Page

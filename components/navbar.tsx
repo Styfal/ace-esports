@@ -13,7 +13,7 @@ const NavItem = ({ href, children }: { href: string; children: React.ReactNode }
   return (
     <Link
       href={href}
-      className={`relative text-gray-300 hover:text-blue-400 transition-colors duration-300 group uppercase ${
+      className={`relative text-white hover:text-blue-400 transition-colors duration-300 group uppercase ${
         isActive ? "text-blue-400" : ""
       }`}
     >
@@ -29,7 +29,7 @@ const NavItem = ({ href, children }: { href: string; children: React.ReactNode }
 
 export function Navbar() {
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-sm border-b border-gray-800">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-sm py-5 border-b border-gray-800">
   <div className="container mx-auto flex justify-between items-center p-4">
     <Link href="/" className="flex items-center space-x-2 text-2xl font-bold text-blue-400">
       <Image

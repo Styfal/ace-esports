@@ -26,7 +26,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${myCustomFont.className}`} style={{ letterSpacing: "1.5px" }}>
+      <body className={`${myCustomFont.className}`} style={{ letterSpacing: "1.5px",  fontWeight: "200" }}>
         <Navbar />
         <div className="pt-15 bg-black">
           {children}

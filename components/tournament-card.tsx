@@ -23,7 +23,7 @@ export function TournamentCard({ title, image, status, date, organizers }: Tourn
     switch (status) {
       case "open":
         return (
-          <Button className="w-full bg-[#B8860B]/90 hover:bg-[#8B6508] text-white font-semibold border-2 border-[#FFD700]/20">
+          <Button className="w-full bg-blue-600 hover:bg-blue-900 text-white font-semibold border-2 border-blue-900">
             Registration Open
           </Button>
         )
@@ -35,7 +35,7 @@ export function TournamentCard({ title, image, status, date, organizers }: Tourn
         )
       case "coming-soon":
         return (
-          <Button className="w-full bg-black/40 text-[#FFD700] border-2 border-[#FFD700]/30 hover:bg-black/60">
+          <Button className="w-full bg-black/40 text-gray-500 border-2 border-blue-900 hover:bg-black/60">
             Coming Soon
           </Button>
         )
@@ -45,32 +45,15 @@ export function TournamentCard({ title, image, status, date, organizers }: Tourn
   }
 
   return (
-    <Card className="relative overflow-hidden border-[#B8860B]/30 bg-black/70 shadow-xl opacity-85
+    <Card className="relative overflow-hidden border-blue-300/30 bg-black/70 shadow-xl opacity-85
     transition-all hover:scale-105 duration-300">
-      {/* Card suit pattern overlay */}
-      <div
-        className="absolute inset-0 opacity-10"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='%23808080' fill-opacity='0.3'%3E%3Cpath d='M50 15c-3 0-6 2-6 5 0 2 1 3 2 4-2 1-3 3-3 5s1 4 3 5c-1 1-2 2-2 4 0 3 3 5 6 5s6-2 6-5c0-2-1-3-2-4 2-1 3-3 3-5s-1-4-3-5c1-1 2-2 2-4 0-3-3-5-6-5zm-25 25c-3 0-6 2-6 5 0 2 1 3 2 4-2 1-3 3-3 5s1 4 3 5c-1 1-2 2-2 4 0 3 3 5 6 5s6-2 6-5c0-2-1-3-2-4 2-1 3-3 3-5s-1-4-3-5c1-1 2-2 2-4 0-3-3-5-6-5zm50 0c-3 0-6 2-6 5 0 2 1 3 2 4-2 1-3 3-3 5s1 4 3 5c-1 1-2 2-2 4 0 3 3 5 6 5s6-2 6-5c0-2-1-3-2-4 2-1 3-3 3-5s-1-4-3-5c1-1 2-2 2-4 0-3-3-5-6-5zm-25 25c-3 0-6 2-6 5 0 2 1 3 2 4-2 1-3 3-3 5s1 4 3 5c-1 1-2 2-2 4 0 3 3 5 6 5s6-2 6-5c0-2-1-3-2-4 2-1 3-3 3-5s-1-4-3-5c1-1 2-2 2-4 0-3-3-5-6-5z'/%3E%3C/g%3E%3C/svg%3E")`,
-          backgroundSize: "100px 100px",
-        }}
-      />
+  
 
       {/* Decorative Corner Elements */}
-      <div className="absolute top-0 left-0 w-12 h-12 border-t-2 border-l-2 border-[#B8860B]/40" />
-      <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-[#B8860B]/40" />
-      <div className="absolute bottom-0 left-0 w-12 h-12 border-b-2 border-l-2 border-[#B8860B]/40" />
-      <div className="absolute bottom-0 right-0 w-12 h-12 border-b-2 border-r-2 border-[#B8860B]/40" />
-
-      {/* Top Left Icon */}
-      <div className="absolute top-2 left-2 text-[#FFD700]">
-        <Trophy className="w-8 h-8" />
-      </div>
-
-      {/* Top Right Icon */}
-      <div className="absolute top-2 right-2 text-[#FFD700]">
-        <Gamepad2 className="w-8 h-8" />
-      </div>
+      <div className="absolute top-0 left-0 w-12 h-12 border-t-2 border-l-2 border-blue-900" />
+      <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-blue-900" />
+      <div className="absolute bottom-0 left-0 w-12 h-12 border-b-2 border-l-2 border-blue-900" />
+      <div className="absolute bottom-0 right-0 w-12 h-12 border-b-2 border-r-2 border-blue-900" />
 
       <CardContent className="p-0">
         <div className="relative">
@@ -81,7 +64,7 @@ export function TournamentCard({ title, image, status, date, organizers }: Tourn
           </div>
 
           {/* Featured Badge */}
-          <Badge className="absolute left-1/2 -translate-x-1/2 top-4 bg-gradient-to-r from-[#B8860B]/90 to-[#FFD700]/90 text-black font-semibold px-3 py-1">
+          <Badge className="absolute left-1/2 -translate-x-1/2 top-4 text-white bg-blue-500 font-semibold px-3 py-1">
             <Crown className="w-4 h-4 mr-1 inline-block" />
             Featured
           </Badge>
@@ -89,22 +72,22 @@ export function TournamentCard({ title, image, status, date, organizers }: Tourn
           {/* Content Overlay */}
           <div className="p-6 pt-12">
             <h3 className="text-xl font-bold text-white mb-2 text-center border-b border-[#B8860B]/30 pb-2">{title}</h3>
-            <p className="text-sm text-[#FFD700] text-center">{date}</p>
+            <p className="text-sm text-gray-600 text-center">{date}</p>
           </div>
         </div>
       </CardContent>
 
-      <CardFooter className="flex flex-col space-y-4 border-t border-[#B8860B]/30 bg-black/30 p-6">
+      <CardFooter className="flex flex-col space-y-4 border-t border-white/30 bg-blue/30 p-6">
         <div className="flex items-center justify-between w-full">
-          <span className="text-sm text-[#B8860B]">Tournament by</span>
+          <span className="text-sm text-white">Tournament by</span>
           <div className="flex space-x-2">
             {organizers.map((organizer, index) => (
-              <div key={index} className="p-0.5 bg-gradient-to-r from-[#B8860B]/90 to-[#FFD700]/90 rounded-full">
+              <div key={index} className="p-0.5 bg-black rounded-full">
                 <Image
                   src={organizer.logo || "/placeholder.svg"}
                   alt={organizer.name}
-                  width={24}
-                  height={24}
+                  width={30}
+                  height={30}
                   className="rounded-full"
                 />
               </div>
