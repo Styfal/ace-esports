@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { ArrowRight, Users, Trophy, Calendar } from "lucide-react"
+import { ArrowRight, Users, Calendar } from "lucide-react"
 import { HomeFeaturedTournaments } from "@/components/homepage-tourney"
 import { PokerTournaments } from "@/components/pokertournaments"
 import { MerchGrid } from "@/components/banner"
