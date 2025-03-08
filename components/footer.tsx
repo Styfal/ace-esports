@@ -16,7 +16,7 @@ export function Footer() {
                 width={40}
                 height={40}
               />
-              <span className="text-xl font-bold text-white">GAMETOURNEY</span>
+              <span className="text-xl font-bold text-white">ACESPORTS</span>
             </Link>
             <div className="flex space-x-4">
               <a href="#" className="hover:text-blue-400 transition-colors">
@@ -74,7 +74,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/privacy" className="hover:text-blue-400 transition-colors">
+                <Link href="/privacy-policy" className="hover:text-blue-400 transition-colors">
                   Privacy Policy
                 </Link>
               </li>

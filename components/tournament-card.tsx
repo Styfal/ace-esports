@@ -8,18 +8,19 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Crown, Trophy, Gamepad2 } from "lucide-react"
 
 interface TournamentCardProps {
-  title: string
-  image: string
-  status: "open" | "closed" | "coming-soon"
-  date: string
+  title: string;
+  image: string;
+  status: "open" | "closed" | "coming-soon";
+  date: string;
+  id: string; // Add this to receive the tournament ID
   organizers: {
-    name: string
-    logo: string
-  }[]
+    name: string;
+    logo: string;
+  }[];
 }
 
-export function TournamentCard({ title, image, status, date, organizers }: TournamentCardProps) {
-  const getStatusButton = (status: string) => {
+export function TournamentCard({ title, image, status, date, id, organizers }: TournamentCardProps) {
+  const getStatusButton = (status: string, id: string) => {
     switch (status) {
       case "open":
         return (
@@ -44,11 +45,18 @@ export function TournamentCard({ title, image, status, date, organizers }: Tourn
     }
   }
 
+  // Determine the link URL based on status
+  const getLinkUrl = () => {
+    if (status === "open") {
+      return `/tournaments/${id}`; // Use the tournament ID for open registrations
+    }
+    return "#"; // Use a non-functional link for closed or coming soon
+  }
+
   return (
     <Card className="relative overflow-hidden border-blue-300/30 bg-black/70 shadow-xl opacity-85
     transition-all hover:scale-105 duration-300">
   
-
       {/* Decorative Corner Elements */}
       <div className="absolute top-0 left-0 w-12 h-12 border-t-2 border-l-2 border-blue-900" />
       <div className="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-blue-900" />
@@ -94,8 +102,11 @@ export function TournamentCard({ title, image, status, date, organizers }: Tourn
             ))}
           </div>
         </div>
-        <Link href="/tournaments" className="w-full">
-          {getStatusButton(status)}
+        <Link 
+          href={getLinkUrl()} 
+          className={`w-full ${status !== "open" ? "pointer-events-none" : ""}`}
+        >
+          {getStatusButton(status, id)}
         </Link>
       </CardFooter>
     </Card>

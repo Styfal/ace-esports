@@ -84,9 +84,9 @@ const SocialCarousel = () => {
   }
 
   return (
-    <div className="relative py-20 overflow-hidden">
+    <div className="relative overflow-hidden">
       <div className="container mx-auto px-4">
-        <div className="relative flex justify-center items-center min-h-[400px]">
+        <div className="relative flex justify-center items-center min-h-[350px]">
           {/* Navigation Buttons */}
           <motion.button
             className="absolute left-4 z-10 bg-blue-600/20 hover:bg-blue-600/40 text-white p-3 rounded-full backdrop-blur-sm"
@@ -115,7 +115,7 @@ const SocialCarousel = () => {
               return (
                 <motion.div
                   key={stat.platform}
-                  className={`absolute w-full max-w-md ${isActive ? "z-20" : "z-10"}`}
+                  className={`absolute w-full max-w-2xl ${isActive ? "z-20" : "z-10"}`}
                   style={{
                     filter: isActive ? "none" : "brightness(0.5)",
                   }}
@@ -135,8 +135,8 @@ const SocialCarousel = () => {
                   whileHover={isActive ? { scale: 1.05 } : {}}
                 >
                   <div className="block cursor-pointer" onClick={(e) => handleCardClick(e, index)}>
-                    <div className="bg-gradient-to-br from-blue-900/90 to-black/90 p-8 rounded-2xl backdrop-blur-sm border border-blue-500/20 shadow-xl hover:shadow-blue-500/10 transition-all duration-300">
-                      <div className="flex items-center justify-between mb-6">
+                    <div className="bg-gradient-to-br from-blue-900/90 to-black/90 p-6 rounded-2xl backdrop-blur-sm border border-blue-500/20 shadow-xl hover:shadow-blue-500/10 transition-all duration-300">
+                      <div className="flex items-center justify-between mb-4">
                         <stat.icon className="w-8 h-8 text-blue-400" />
                         <span className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-blue-600">
                           {stat.followers}
@@ -230,92 +230,89 @@ const managementTeam = [
     },
   },
 ]
-
 const TeamMemberCard = ({ member }: { member: (typeof managementTeam)[0] }) => {
   const [isHovered, setIsHovered] = useState(false)
 
   return (
-    <motion.div
-      className="relative h-[400px] w-full perspective-1000"
-      onHoverStart={() => setIsHovered(true)}
-      onHoverEnd={() => setIsHovered(false)}
-      whileHover={{ scale: 1.05 }}
-      transition={{ duration: 0.3 }}
-    >
+    <div className="flex justify-center w-full">
       <motion.div
-        className="relative w-full h-full"
-        initial={false}
-        animate={{ rotateY: isHovered ? 180 : 0 }}
-        transition={{ duration: 0.6, ease: "easeInOut" }}
-        style={{ transformStyle: "preserve-3d" }}
+        className="relative h-[350px] w-full max-w-xl perspective-1000"
+        onHoverStart={() => setIsHovered(true)}
+        onHoverEnd={() => setIsHovered(false)}
+        whileHover={{ scale: 1.05 }}
+        transition={{ duration: 0.3 }}
       >
-        {/* Front of card */}
-        <div className="absolute w-full h-full backface-hidden">
-          <div className="relative h-full overflow-hidden rounded-lg bg-gradient-to-br from-blue-900/90 to-black/90">
-            <Image
-              src={member.image || "/placeholder.svg"}
-              alt={member.name}
-              layout="fill"
-              objectFit="cover"
-              className="transition-transform duration-300"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent" />
-            <div className="absolute bottom-0 left-0 right-0 p-6">
-              <h3 className="text-xl font-bold text-white mb-2">{member.name}</h3>
-              <p className="text-blue-400">{member.role}</p>
+        <motion.div
+          className="relative w-full h-full"
+          initial={false}
+          animate={{ rotateY: isHovered ? 180 : 0 }}
+          transition={{ duration: 0.6, ease: "easeInOut" }}
+          style={{ transformStyle: "preserve-3d" }}
+        >
+          {/* Front of card */}
+          <div className="absolute w-full h-full backface-hidden">
+            <div className="relative h-full overflow-hidden rounded-lg bg-gradient-to-br from-blue-900/90 to-black/90">
+              <Image
+                src={member.image || "/placeholder.svg"}
+                alt={member.name}
+                layout="fill"
+                objectFit="cover"
+                className="transition-transform duration-300"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-6">
+                <h3 className="text-xl font-bold text-white mb-2">{member.name}</h3>
+                <p className="text-blue-400">{member.role}</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Back of card */}
- <div className="absolute w-full h-full backface-hidden rotate-y-180 bg-gradient-to-br from-blue-900/90 to-black/90 rounded-lg p-6 shadow-lg transition-all duration-300 hover:shadow-[0_0_20px_rgba(59,130,246,0.8)]">
-  <div className="relative h-full flex flex-col justify-between">
-    {/* Spades icons */}
-    <Spade className="w-6 h-6 text-white absolute top-[-10px] left-[-10px]" />
-    <Spade className="w-6 h-6 text-white absolute bottom-[-10px] right-[-10px]" />
-    
-    <div className="flex-grow flex flex-col justify-center">
-      <h3 className="text-2xl font-bold text-white mb-2 text-center">{member.name}</h3>
-      <p className="text-blue-400 text-center mb-4">{member.role}</p>
-      <p className="text-white text-center">{member.description}</p>
-    </div>
+          {/* Back of card */}
+          <div className="absolute w-full h-full backface-hidden rotate-y-180 bg-gradient-to-br from-blue-900/90 to-black/90 rounded-lg p-6 shadow-lg transition-all duration-300 hover:shadow-[0_0_20px_rgba(59,130,246,0.8)]">
+            <div className="relative h-full flex flex-col justify-between">
+              {/* Spades icons */}
+              <Spade className="w-6 h-6 text-white absolute top-[-10px] left-[-10px]" />
+              <Spade className="w-6 h-6 text-white absolute bottom-[-10px] right-[-10px]" />
+              
+              <div className="flex-grow flex flex-col justify-center">
+                <h3 className="text-2xl font-bold text-white mb-2 text-center">{member.name}</h3>
+                <p className="text-blue-400 text-center mb-4">{member.role}</p>
+                <p className="text-white text-center text-sm">{member.description}</p>
+              </div>
 
-    <div className="flex justify-center items-center mt-6 pt-4 border-t border-blue-500/20">
-      <div className="flex space-x-4">
-        <a
-          href={member.social.twitter}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-blue-400 hover:text-blue-300 transition-colors"
-        >
-          <Twitter className="w-6 h-6" />
-        </a>
-        <a
-          href={member.social.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-blue-400 hover:text-blue-300 transition-colors"
-        >
-          <Linkedin className="w-6 h-6" />
-        </a>
-        <a
-          href={`mailto:${member.social.email}`}
-          className="text-blue-400 hover:text-blue-300 transition-colors"
-        >
-          <Mail className="w-6 h-6" />
-        </a>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-
+              <div className="flex justify-center items-center mt-4 pt-3 border-t border-blue-500/20">
+                <div className="flex space-x-4">
+                  <a
+                    href={member.social.twitter}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-400 hover:text-blue-300 transition-colors"
+                  >
+                    <Twitter className="w-5 h-5" />
+                  </a>
+                  <a
+                    href={member.social.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-400 hover:text-blue-300 transition-colors"
+                  >
+                    <Linkedin className="w-5 h-5" />
+                  </a>
+                  <a
+                    href={`mailto:${member.social.email}`}
+                    className="text-blue-400 hover:text-blue-300 transition-colors"
+                  >
+                    <Mail className="w-5 h-5" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </motion.div>
-    </motion.div>
+    </div>
   )
 }
-
 export default function AboutPage() {
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -357,8 +354,9 @@ export default function AboutPage() {
 
     <div className="min-h-screen bg-black text-white z-10">
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden z-10">
-        <div className="absolute inset-0">
+      <section className="relative h-screen flex items-center justify-center overflow-hidden z-10 pb-16">
+        
+      <div className="absolute inset-0">
           <div className="absolute inset-0 bg-gradient-to-r from-blue-900/20 to-black/50" />
           <Image
             src="/Photos/tournament1.jpg"
@@ -369,7 +367,7 @@ export default function AboutPage() {
           />
         </div>
 
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="container mx-auto px-3 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
@@ -377,7 +375,7 @@ export default function AboutPage() {
             className="text-center"
           >
             <motion.span
-              className="text-blue-500 text-xl mb-2 block"
+              className="text-blue-500 text-xl mb-4 block"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.2 }}
@@ -402,7 +400,7 @@ export default function AboutPage() {
               CHAMPIONS
             </motion.h1>
             <motion.p
-              className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto text-gray-300"
+              className="text-xl md:text-2xl mb-12 max-w-3xl mx-auto text-gray-300"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
@@ -410,7 +408,7 @@ export default function AboutPage() {
               PREMIER ESPORTS ORGANIZATION
             </motion.p>
             <motion.button
-              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-bold text-lg transition-colors duration-300"
+              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-bold text-lg transition-colors duration-300 mb-8"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -419,12 +417,11 @@ export default function AboutPage() {
           </motion.div>
         </div>
       </section>
-
       {/* Social Stats Carousel Section */}
-      <section className="pt-20 bg-gradient-to-b from-black to-blue-900/20">
+      <section className="pt-24 pb-16 bg-gradient-to-b from-black to-blue-900/20">
         <div className="container mx-auto px-4">
           <motion.h2
-            className="text-8xl font-bold text-center text-white z-300"
+            className="text-6xl font-bold text-center text-white mb-12"
             initial={{ opacity: 0.5, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -436,7 +433,7 @@ export default function AboutPage() {
       </section>
 
       {/* About Content */}
-      <section className="pb-20 bg-gradient-to-b from-blue-900/20 to-black">
+      <section className="py-4 bg-gradient-to-b from-blue-900/20 to-black">
         <div className="container mx-auto px-4">
           <motion.div
             className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center"
@@ -474,10 +471,10 @@ export default function AboutPage() {
       </section>
 
       {/* Management Team Section */}
-      <section className="pb-10 bg-black">
-        <div className="container mx-auto px-4">
+      <section className=" bg-black">
+        <div className="container px-10 mx-auto">
           <motion.h2
-            className="text-4xl font-bold text-center mb-16 bg-clip-text text-transparent text-white"
+            className="text-4xl font-bold text-center mb-12 bg-clip-text text-transparent text-white"
             variants={itemVariants}
             initial="hidden"
             whileInView="visible"
@@ -485,23 +482,32 @@ export default function AboutPage() {
           >
             MANAGEMENT TEAM
           </motion.h2>
-          <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
-            variants={containerVariants}
+          <motion.h2
+            className="text-2xl text-center mb-16 bg-clip-text text-transparent text-white"
+            variants={itemVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
           >
-            {managementTeam.map((member) => (
-              <motion.div key={member.name} variants={itemVariants}>
-                <TeamMemberCard member={member} />
-              </motion.div>
-            ))}
-          </motion.div>
+            Hover to see details
+          </motion.h2>
+          <motion.div
+  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 justify-center"
+  variants={containerVariants}
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true }}
+>
+  {managementTeam.map((member) => (
+    <motion.div key={member.name} variants={itemVariants} className="max-w-lg mx-auto w-full">
+      <TeamMemberCard member={member} />
+    </motion.div>
+  ))}
+</motion.div>
+
         </div>
       </section>
     </div>
     </section>
   )
 }
-

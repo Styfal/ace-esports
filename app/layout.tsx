@@ -8,7 +8,7 @@ import localFont from 'next/font/local';
 
 const orbitron = Orbitron({ subsets: ["latin"] })
 const myCustomFont = localFont({
-  src: '../public/fonts/HitmarkerNormal-Black.woff2', // path to the local font file
+  src: '../public/fonts/zekton.woff2', // path to the local font file
   weight: '200',
   style: 'normal',
   variable: '--font-mycustom',

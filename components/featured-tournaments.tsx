@@ -9,6 +9,7 @@ import { motion, AnimatePresence } from "framer-motion"
 const TOURNAMENTS = [
   {
     title: "Rivals Junior Tournament",
+    id: "rivals-junior-tournament",
     image: "/Photos/marvelrivals.jpeg",
     status: "open" as const,
     date: "Starts Feb 2024",
@@ -22,6 +23,7 @@ const TOURNAMENTS = [
   {
     title: "Ludo Tournament Summer Edition 23",
     image: "/Photos/artist1.jpg",
+    id: "ludo-tournament-summer-edition",
     status: "open" as const,
     date: "Starts Feb 2024",
     organizers: [
@@ -34,6 +36,7 @@ const TOURNAMENTS = [
   {
     title: "Brawl Stars SHOWDOWN Daily Tournament 49",
     image: "/Photos/gatorade1.jpg",
+    id: "brawl-stars-49",
     status: "open" as const,
     date: "Starts Feb 2024",
     organizers: [
@@ -46,6 +49,7 @@ const TOURNAMENTS = [
   {
     title: "FIFA 23 Ultimate Team Daily Tournament 4",
     image: "/Photos/gamingdude.jpg",
+    id: "fifa-23-tournament-4",
     status: "open" as const,
     date: "Starts Feb 2024",
     organizers: [
@@ -58,6 +62,7 @@ const TOURNAMENTS = [
   {
     title: "Super Smash Bros Daily Tournament 45",
     image: "/Photos/tournament2.jpg",
+    id: "smash-bros-tournament-45",
     status: "closed" as const,
     date: "Starts Feb 2024",
     organizers: [
@@ -70,6 +75,7 @@ const TOURNAMENTS = [
   {
     title: "Valorant Death Match Daily Tournament 45",
     image: "/Photos/tournament1.jpg",
+    id: "valorant-death-match-45",
     status: "coming-soon" as const,
     date: "Starts Feb 2024",
     organizers: [
@@ -107,7 +113,7 @@ function SlidingImageCarousel() {
           >
             <h3 className="text-4xl font-bold mb-4">{tournament.title}</h3>
             <p className="text-lg mb-8">{tournament.date}</p>
-            <Link href="/register" className="bg-blue-600 hover:bg-blue-800 text-white py-2 px-6 rounded-lg text-lg">
+            <Link href={`/news/${tournament.id}`} key={tournament.id} passHref className="bg-blue-600 hover:bg-blue-800 text-white py-2 px-6 rounded-lg text-lg">
               Register
             </Link>
           </motion.div>
